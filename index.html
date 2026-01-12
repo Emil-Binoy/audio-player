@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* 1. The Play Button Design */
+        #start-screen {
+            display: flex; /* Visible initially */
+            flex-direction: column;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        #play-btn {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff00cc, #333399);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* The Triangle Icon */
+        #play-btn::after {
+            content: '';
+            width: 0; 
+            height: 0; 
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid white;
+            margin-left: 5px; /* Visual centering adjustment */
+        }
+
+        #play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 0, 204, 0.8);
+        }
+
+        h2 {
+            color: white;
+            margin-top: 20px;
+            font-weight: lighter;
+            letter-spacing: 2px;
+        }
+
+        /* 2. The Animation Screen (Hidden initially) */
+        #animation-screen {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* The Sound Wave Animation */
+        .visualizer {
+            display: flex;
+            align-items: flex-end;
+            height: 100px;
+            gap: 5px;
+        }
+
+        .bar {
+            width: 10px;
+            background: #00ffcc;
+            animation: sound 1s infinite ease-in-out alternate;
+            border-radius: 5px;
+        }
+
+        /* Create the wave effect by delaying animations */
+        .bar:nth-child(1) { height: 20px; animation-duration: 0.6s; }
+        .bar:nth-child(2) { height: 40px; animation-duration: 0.8s; }
+        .bar:nth-child(3) { height: 80px; animation-duration: 0.5s; }
+        .bar:nth-child(4) { height: 50px; animation-duration: 0.7s; }
+        .bar:nth-child(5) { height: 30px; animation-duration: 0.6s; }
+
+        @keyframes sound {
+            0% { height: 10px; opacity: 0.5; }
+            100% { height: 100px; opacity: 1; box-shadow: 0 0 15px #00ffcc; }
+        }
+
+        .now-playing-text {
+            color: #00ffcc;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <button id="play-btn"></button>
+        <h2>CLICK TO PLAY</h2>
+    </div>
+
+    <div id="animation-screen">
+        <div class="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <div class="now-playing-text">NOW PLAYING</div>
+    </div>
+
+    <audio id="audio-player" loop>
+        <source src="music.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const startScreen = document.getElementById('start-screen');
+        const animationScreen = document.getElementById('animation-screen');
+        const playBtn = document.getElementById('play-btn');
+        const audio = document.getElementById('audio-player');
+
+        playBtn.addEventListener('click', () => {
+            // 1. Play Audio
+            audio.play().catch(error => {
+                alert("Can't find music.mp3! Is it in the folder?");
+            });
+
+            // 2. Hide Start Screen
+            startScreen.style.display = 'none';
+
+            // 3. Show Animation Screen
+            animationScreen.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
